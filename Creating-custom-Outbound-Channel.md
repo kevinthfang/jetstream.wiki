@@ -207,7 +207,7 @@ public class SampleOutboundChannel extends AbstractOutboundChannel {
 
 ```
 
-Address implementation for SampleChannel is [same](../wiki/Creating-Custom-Inbound-Channels#address).
+Address implementation for SampleChannel is [same as Inbound Channel](../wiki/Creating-Custom-Inbound-Channel).
 The Spring bean definition and wiring for SampleOutboundChannel is shown below
 
 
