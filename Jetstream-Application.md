@@ -1,6 +1,6 @@
 To illustrate how easy it is to create an application and test it in your development environment follow the jetstreamdemo project in Jetstream git repo.
 
-If you notice there is no main to write in your app. The framework provides you a class named JetstreamApplication. You provide this class as your application class to java run time. Each application must have a unique name and a configuration version. Pass the following command line options to the application
+You will notice there is no main to write in your app. The framework provides you a class named JetstreamApplication. You provide this class as your application class to java run time. Each application must have a unique name and a configuration version. Pass the following command line options to the application
 ```
    -n <application name>
    -cv <configuration version>
