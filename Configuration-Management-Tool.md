@@ -22,3 +22,4 @@
    3. WEB_HOME = {parent directory}/src/main/webapp.
    4. add "-Dspring.profiles.active=dev" in VM arguments.
    5. start zookeeper first.
+   6. Verify that the context Rtbd.Local is bound to zookeeper transport. It uses that context to send config change notifications.
