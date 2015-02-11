@@ -71,7 +71,7 @@ It running on two http ports: 8080 and 9999, itself is also a jetstream app. The
 
 The configuration management depends on MongoDB and zookeeper, and it have been dockerized. Itself is also a jetstream app, and you can use same way to start the configuration app.
 
-![Screenshot](../raw/master/documents/images/configuration_screenshot.png)
+![Screenshot](./wiki/images/configuration_screenshot.png)
 
 ### Customize the security
 
