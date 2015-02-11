@@ -59,17 +59,7 @@ This section illustrates wiring syntax for a pipeline as shown below.
 	<bean id="ConsoleLogger"
 		class="com.ebay.jetstream.tools.simulator.developmentprocessor.ConsoleLoggingProcessor"></bean>
 
-	<bean id="DbWriter" class="com.ebay.jetstream.dal.dbwriter.DalMetricsWriter"
-			depends-on="DalInit">
-			
-		<property name="logicalHost" value="demohost"/>
-	
-		<property name="eventSinks">
-			<list></list>
-		</property>
 		
-	</bean>
-	
 	<bean id="outboundMessageChanneBinder" class="com.ebay.jetstream.event.support.channel.ChannelBinding"
 		depends-on="MessageService">
 		<property name="channel" ref="outboundMessageChannel" />
