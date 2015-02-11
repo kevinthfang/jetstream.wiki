@@ -263,5 +263,5 @@ public class SampleChannelAddress extends ChannelAddress {
 }
 ```
 
-
-[Next : Creating-custom-Outbound-Channel>>>](../wiki/Creating-custom-Outbound-Channel)
+* [Next : Creating Custom Inbound Channels>>> ](../wiki/Creating-Custom-Inbound-Channel)
+* [Next : Creating custom Outbound Channel>>>](../wiki/Creating-custom-Outbound-Channel)
