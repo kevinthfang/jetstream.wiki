@@ -1,6 +1,6 @@
 This section illustrates wiring syntax for a pipeline as shown below. 
 
-![wiring](../raw/master/documents/images/pipelinewiring.jpg)
+![wiring](.wiki/images/pipelinewiring.jpg)
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
