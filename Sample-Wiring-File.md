@@ -79,15 +79,7 @@ This section illustrates wiring syntax for a pipeline as shown below.
 			</list>
 		</property>
 	</bean>
-
-	<bean id="ConsoleLogger" class="com.ebay.jetstream.event.processor.impl.MessageCounter"> 
-		<property name="eventSinks"> <list> </list> </property> </bean> 
-
-
 	
-
-	
-
 </beans>
 
 
