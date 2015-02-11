@@ -21,12 +21,9 @@ In this tutorial you will learn about Jetstream concepts, requirements, creating
 * [Creating Custom Channels and Processors](../wiki/Creating-Custom-Channels-And-Processors)
 * [Balancing load among processors and channels in an application](../wiki/Load-Balancing-Work-Load-Among-Sinks-In-A-Jetstream-Application)
 * [Building Pipelines](../wiki/Creating-Pipelines)
-* [Writing and uploading EPL](https://github.com/pulsarIO/jetstream-esper/wiki/Esper-Processor)
+* [Integrating Esper with your application](https://github.com/pulsarIO/jetstream-esper/wiki)
 * [Logging](../wiki/Logging)
 * [Monitoring] (../wiki/Jetstream-Application-Monitoring)
 * [Configuring Jetstream Applications](../wiki/Configuring-Jetstream-Application)
 
 
-### Esper Cookbook
-* [Esper Annotations](../wiki/Esper-Annotations)
-* [Dealing with Esper Runtime Exceptions](../wiki/Dealing-with-Esper-Exceptions)
