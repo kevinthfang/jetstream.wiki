@@ -43,4 +43,4 @@
     * Pluggable transports
 
     
-* **Hot deployment of processing rules and code (Hot Deployment of EPL supported, hot deployment of code in pipeline**
+* **Hot deployment and run time compilation of EPL **
