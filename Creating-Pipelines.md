@@ -64,7 +64,7 @@ Pipelines can extend in to another Jetstream Application container as shown belo
  
 ![twostagepipeline](../wiki/images/twostagepipeline.jpg)
 
-This requires events to flow from one container to another container hosted either on same node or on separate nodes. This is achieved using [Jetstream’s cluster messaging](../wiki/Jetstream-Clustering) and two framework provided channel implementations viz. ” InboundMessagingChannel” and “OutboundMessagingChannel”. One can also achieve this using Kafka Channels.
+This requires events to flow from one container to another container hosted either on same node or on separate nodes. This is achieved using [Jetstream’s cluster messaging](../wiki/Jetstream-Clustering) and two framework provided channel implementations viz. ” InboundMessagingChannel” and “OutboundMessagingChannel”. One can also achieve this using Kafka Channels also.
  
 The Pipeline is wired with two framework supplied channel implementations viz. “InboundMessageChannel” and “OutboundMessageChannel”. These channel implementations layer on top of the framework message service using its pub/sub interface to send and receive messages over message topics as shown below. 
 
