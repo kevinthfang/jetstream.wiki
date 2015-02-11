@@ -35,7 +35,7 @@ Dynamic config simplifies and facilitates the following
 
 ## Logical model
 
-![Logical Model](./wiki/images/configuration-logical-model.jpg)
+![Logical Model](../wiki/images/configuration-logical-model.jpg)
 
 In this model if configuration for a particular version of a bean for a particular app needs to be applied, the application will look for bean in this order: local/node, data center and global scope.
 
@@ -71,7 +71,7 @@ It running on two http ports: 8080 and 9999, itself is also a jetstream app. The
 
 The configuration management depends on MongoDB and zookeeper, and it have been dockerized. Itself is also a jetstream app, and you can use same way to start the configuration app.
 
-![Screenshot](./wiki/images/configuration_screenshot.png)
+![Screenshot](../wiki/images/configuration_screenshot.png)
 
 ### Customize the security
 
