@@ -4,7 +4,7 @@ Jetstream is a real-time stream processing system for analyzing live event strea
 
 It is targeted for security, risk, machine learning, fault monitoring, predictive analytics and many more use cases where there is a need to track, detect and react to user or machine behavior patterns over windows of time. Examples of these could be monitoring DOS attacks, predicting failures by watching metrics, correlating events etc.
 
-It provides all the infrastructure to deploy, manage, monitor and flow events through the pipeline enabling easy deployment, management and monitoring of the pipeline. It provides many off the shelf components to enable applications to be built and deployed quickly. Business logic for processing the stream can be written in a SQL like langauge called [**EPL**](http://esper.codehaus.org/esper-4.9.0/doc/reference/en-US/html/index.html) which can be hot deployed in to a running application.
+It provides all the infrastructure to deploy, manage, monitor and flow events through the pipeline enabling easy deployment, management and monitoring of the pipeline. It provides many off the shelf components to enable applications to be built and deployed quickly. Business logic for processing the stream can be written in a SQL like langauge called [**EPL**](http://esper.codehaus.org/esper/documentation/documentation.html) which can be hot deployed in to a running application.
 
 It has several [**capabilities**](../wiki/Jetstream-Capabilities) which enables building and deploying of clustered stream processing applications in a cloud environment effortless.  
 
