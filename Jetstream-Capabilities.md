@@ -43,4 +43,4 @@
     * Pluggable transports
 
     
-* **Hot deployment and run time compilation of EPL **
+* **Hot deployment and run time compilation of SQL **
