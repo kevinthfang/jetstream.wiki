@@ -57,7 +57,7 @@ This section illustrates wiring syntax for a pipeline as shown below.
 
 	
 	<bean id="ConsoleLogger"
-		class="com.ebay.jetstream.tools.simulator.developmentprocessor.ConsoleLoggingProcessor"></bean>
+		class="com.ebay.jetstream.event.processor.console.ConsoleLoggingProcessor"></bean>
 
 		
 	<bean id="outboundMessageChanneBinder" class="com.ebay.jetstream.event.support.channel.ChannelBinding"
