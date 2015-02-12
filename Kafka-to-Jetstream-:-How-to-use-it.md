@@ -16,8 +16,6 @@ The implementation of AbstractBatchEventProcessor allows a user to choose betwee
 
 You should also pay attention to any exceptions thrown by your implementations of onNextBatch(),onIdle() methods. In such a situation, the InboundKafkaChannel will notify the downstream with this exception by calling onException(). So you should implement your own onException() and deal with it, such as telling the upstream to revert back the offset.
 
-Here is a reference case of custom kafka processor: [MergedDatSet/BatchLoader](https://github.corp.ebay.com/Yellowstone/MergedDataSet/wiki/Pulsar-BatchLoader). 
-
 #### SimpleKafkaProcessor
 The SimpleKafkaProcessor is a built-in bean in Jetstream, which can be directly used. Before using it , you should first specify a processor config bean like this.
 
