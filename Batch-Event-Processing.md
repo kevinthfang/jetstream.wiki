@@ -51,7 +51,7 @@ The AbstractBatchEventSource is a batch-like implementation of AbstractEventSour
 This is a batch-like implementation of the AbstractInboundChannel. The difference with the AbstractInboundChannel is that it provides some batch-like counters. If the user need to create an inbound channel which supports batch event processing, he should extends this class.
 
 #### Example of AbstractBatchInboundChannel
-[InboundKafkaChannel](../blob/master/jetstreamframework/src/main/java/com/ebay/jetstream/event/channel/kafka/InboundKafkaChannel.java) is the inbound channel which loads data from Kafka. Detail descriptions can be found [here](Kafka-to-Jetstream-:-How-it-works)
+[InboundKafkaChannel](../blob/master/jetstream-channels-processors/src/main/java/com/ebay/jetstream/event/channel/kafka/InboundKafkaChannel.java) is the inbound channel which loads data from Kafka. Detail descriptions can be found [here](Kafka-to-Jetstream-:-How-it-works)
 
 ## AbstractBatchEventProcessor
 The AbstractBatchEventProcessor is a template class for the user to create an event processor more easily. It implement the sendEvents() of BatchEventSink and dispatch the action to 5 different methods.
@@ -79,7 +79,6 @@ These 5 operations are typical operations during batch processing.
 Note: When an user extends the AbstractBatchEventProcessor. He only needs to implement these 5 abstract methods. He doens't need to override the sendEvents as it's already implemented in the super class.
 
 #### Examples of AbstractBatchEventProcessor
-[PulsarBatchLoadProcessor](https://github.corp.ebay.com/Yellowstone/MergedDataSet/blob/master/kafkahadoop/src/main/java/com/ebay/jetstream/tracking/kafkahadoop/pulsar/PulsarBatchLoadProcessor.java) is reference implementation of AbstractBatchEventProcessor. It loads data from Kafka and writes to Hadoop. Detail descriptions of the processor can be found [here] (https://github.corp.ebay.com/Yellowstone/MergedDataSet/wiki/Pulsar-BatchLoader).
 
 [SimpleKafkaProcessor]
-(https://github.corp.ebay.com/JetstreamStage/Jetstream/blob/master/jetstreamframework/src/main/java/com/ebay/jetstream/event/processor/kafka/SimpleKafkaProcessor.java) is another reference implementation of AbstractBatchEventProcessor. It provides a simple way to consume events which doesn't care about offset handling. For example, it's used by [Tracking/KafkaReplayer](https://github.corp.ebay.com/Yellowstone/Tracking/blob/devbranch/kafkaReplayer/src/main/java/com/ebay/jetstream/tracking/kafkaReplayer/ReplayInboundKafkaProcessor.java). Detail descriptions of the processor can be found [here] (https://github.corp.ebay.com/JetstreamStage/Jetstream/wiki/Kafka-to-Jetstream-:-How-it-works#simplekafkaprocessor).
+(https://github.com/pulsarIO/Jetstream/blob/master/jetstream-channels-processors/src/main/java/com/ebay/jetstream/event/processor/kafka/SimpleKafkaProcessor.java) is another reference implementation of AbstractBatchEventProcessor. It provides a simple way to consume events which doesn't care about offset handling. For example, it's used by [Tracking/KafkaReplayer](https://github.com/pulsarIO/Tracking/blob/devbranch/kafkaReplayer/src/main/java/com/ebay/jetstream/tracking/kafkaReplayer/ReplayInboundKafkaProcessor.java). Detail descriptions of the processor can be found [here] (../wiki/Kafka-to-Jetstream-:-How-it-works#simplekafkaprocessor).
