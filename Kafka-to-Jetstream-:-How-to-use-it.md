@@ -180,7 +180,7 @@ A channel binder is a container of the channel and does lifecycle management and
 ```
 
 ## Metadata injected into JetstreamEvent
-Metadata of kafka events such as topic, partition and offset info are injected into JetstreamEvent with a reserved key. The key is listed under enum [JetstreamReservedKeys](https://github.com/pulsarIO/jetstream/blob/master/jetstreamframework/src/main/java/com/ebay/jetstream/event/JetstreamReservedKeys.java) with the name "EventKafkaMeta("js_km")". The code below shows how to read the metadata.
+Metadata of kafka events such as topic, partition and offset info are injected into JetstreamEvent with a reserved key. The key is listed under enum [JetstreamReservedKeys](../blob/master/jetstreamframework/src/main/java/com/ebay/jetstream/event/JetstreamReservedKeys.java) with the name "EventKafkaMeta("js_km")". The code below shows how to read the metadata.
 
 ```java
 String str = (String) event.get(JetstreamReservedKeys.EventKafkaMeta.toString());
