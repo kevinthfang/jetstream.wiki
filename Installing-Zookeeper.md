@@ -2,7 +2,7 @@ Zookeeper is mandatory dependency for running Jetstream app. It can be installed
 
 # Install zookeeper locally
 
-1. Download and extract [Zookeeper](http://www.motorlogy.com/apache/zookeeper/zookeeper-3.4.5/)
+1. Download and extract [Zookeeper](http://zookeeper.apache.org/releases.html)
 2. copy zookeeper-3.4.5/conf/zoo_sample.cfg to zoo.cfg.
 3. Edit [zoo.cfg file](../wiki/Sample-zookeeper-config-file) and change **dataDir** property to zookeeper folder.
 4. cd to bin folder and start zookeeper
