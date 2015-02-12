@@ -51,7 +51,7 @@ The AbstractBatchEventSource is a batch-like implementation of AbstractEventSour
 This is a batch-like implementation of the AbstractInboundChannel. The difference with the AbstractInboundChannel is that it provides some batch-like counters. If the user need to create an inbound channel which supports batch event processing, he should extends this class.
 
 #### Example of AbstractBatchInboundChannel
-[InboundKafkaChannel](../blob/master/jetstream-messaging/src/main/java/com/ebay/jetstream/event/channel/kafka/InboundKafkaChannel.java) is the inbound channel which loads data from Kafka. Detail descriptions can be found [here](Kafka-to-Jetstream-:-How-it-works)
+[InboundKafkaChannel](../blob/master/jetstream-messaging/src/main/java/com/ebay/jetstream/event/channel/kafka/InboundKafkaChannel.java) is the inbound channel which loads data from Kafka. Detail descriptions can be found [here](../wiki/Kafka-to-Jetstream-:-How-it-works)
 
 ## AbstractBatchEventProcessor
 The AbstractBatchEventProcessor is a template class for the user to create an event processor more easily. It implement the sendEvents() of BatchEventSink and dispatch the action to 5 different methods.
@@ -81,4 +81,4 @@ Note: When an user extends the AbstractBatchEventProcessor. He only needs to imp
 #### Examples of AbstractBatchEventProcessor
 
 [SimpleKafkaProcessor]
-(https://github.com/pulsarIO/Jetstream/blob/master/jetstream-channels-processors/src/main/java/com/ebay/jetstream/event/processor/kafka/SimpleKafkaProcessor.java) is another reference implementation of AbstractBatchEventProcessor. It provides a simple way to consume events which doesn't care about offset handling. For example, it's used by [Tracking/KafkaReplayer](https://github.com/pulsarIO/Tracking/blob/devbranch/kafkaReplayer/src/main/java/com/ebay/jetstream/tracking/kafkaReplayer/ReplayInboundKafkaProcessor.java). Detail descriptions of the processor can be found [here] (../wiki/Kafka-to-Jetstream-:-How-it-works#simplekafkaprocessor).
+(https://github.com/pulsarIO/Jetstream/blob/master/jetstream-messaging/src/main/java/com/ebay/jetstream/event/processor/kafka/SimpleKafkaProcessor.java) is another reference implementation of AbstractBatchEventProcessor. It provides a simple way to consume events which doesn't care about offset handling. For example, it's used by [Tracking/KafkaReplayer](https://github.com/pulsarIO/Tracking/blob/devbranch/kafkaReplayer/src/main/java/com/ebay/jetstream/tracking/kafkaReplayer/ReplayInboundKafkaProcessor.java). Detail descriptions of the processor can be found [here] (../wiki/Kafka-to-Jetstream-:-How-it-works#simplekafkaprocessor).
