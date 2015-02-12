@@ -51,7 +51,7 @@ The AbstractBatchEventSource is a batch-like implementation of AbstractEventSour
 This is a batch-like implementation of the AbstractInboundChannel. The difference with the AbstractInboundChannel is that it provides some batch-like counters. If the user need to create an inbound channel which supports batch event processing, he should extends this class.
 
 #### Example of AbstractBatchInboundChannel
-[InboundKafkaChannel](../blob/master/jetstream-channels-processors/src/main/java/com/ebay/jetstream/event/channel/kafka/InboundKafkaChannel.java) is the inbound channel which loads data from Kafka. Detail descriptions can be found [here](Kafka-to-Jetstream-:-How-it-works)
+[InboundKafkaChannel](../blob/master/jetstream-messaging/src/main/java/com/ebay/jetstream/event/channel/kafka/InboundKafkaChannel.java) is the inbound channel which loads data from Kafka. Detail descriptions can be found [here](Kafka-to-Jetstream-:-How-it-works)
 
 ## AbstractBatchEventProcessor
 The AbstractBatchEventProcessor is a template class for the user to create an event processor more easily. It implement the sendEvents() of BatchEventSink and dispatch the action to 5 different methods.
