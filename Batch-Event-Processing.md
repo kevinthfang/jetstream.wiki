@@ -1,6 +1,6 @@
 Jetstream provides a whole set of interfaces and classes for batch event processing. It not only supports events processing in batches, but also defined generic operations and metadata for the processing. Here is the class diagram for batch processing.
 
-![](../blob/master/documents/images/batch_class.jpg?raw=true)
+![](../wiki/images/batch_class.jpg?raw=true)
 
 ## BatchEventSink 
 [BatchEventSink](../blob/master/jetstreamframework/src/main/java/com/ebay/jetstream/event/BatchEventSink.java) is a basic interface designed for batch event processing. It extends EventSink, so it can be connected to any EventSource. It provides the method for the user to send events in batches. 
