@@ -1,4 +1,4 @@
-When Publishing a stream we need to create customized event generators. This can be achieved by simply implementing [EventBuilder](https://github.scm.corp.ebay.com/JetstreamStage/Jetstream/blob/master/devtools/src/main/java/com/ebay/jetstream/devtools/GenericEventGenerator.java).
+When Publishing a stream we need to create customized event generators. This can be achieved by simply implementing [EventBuilder](https://github.com/pulsarIO/Jetstream/blob/master/devtools/src/main/java/com/ebay/jetstream/devtools/GenericEventGenerator.java).
 
 [[images/event-generator.png|width=200px]]
 
