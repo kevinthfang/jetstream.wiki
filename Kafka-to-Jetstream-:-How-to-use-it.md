@@ -10,7 +10,7 @@
 Users can implement a custom kafka processor with full functionality, or just use the built-in SimpleKafkaProcessor in Jetstream. 
 
 #### Custom kafka processor
-Users can extend the AbstractBatchEventProcessor to write their own kafka processors. Please go to [this page](https://github.corp.ebay.com/data-infra-svcs/Jetstream/wiki/Batch-Event-Processing) first, for the detail description about the Jetstream batch processing and the related interfaces and classes. 
+Users can extend the AbstractBatchEventProcessor to write their own kafka processors. Please go to [this page](../wiki/Batch-Event-Processing) first, for the detail description about the Jetstream batch processing and the related interfaces and classes. 
 
 The implementation of AbstractBatchEventProcessor allows a user to choose between at-least-once or at-most-once semantics by choosing to process the data before/after offset commits. To process the data before offset committing, processor should process it in the onNextBatch() method. In this way it guarantees that there is no event loss. In order to process the events after offset committing, processors should process the event in the context of onBatchProcessed() method. This guarantees that your processor will never see a duplicate event. 
 
@@ -193,4 +193,4 @@ long offset = meta.getOffset();
 These metadata can be used by the downstream sinks for some scenarios such as replay of events.
 
 
-[Back to Kafka-to-Jetstream](https://github.corp.ebay.com/data-infra-svcs/Jetstream/wiki/Kafka-to-Jetstream)
+[Back to Kafka-to-Jetstream](../wiki/Kafka-to-Jetstream)
