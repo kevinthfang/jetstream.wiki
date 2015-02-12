@@ -60,7 +60,7 @@ Now use the messagecontext.xml file inside JetstremConf folder.
     </bean>
 ```
 
- A scheduler can be optionally injected to this context binding it to a specific QOS. If [scheduler property](../wiki/Scheduler-Property) is not specified, default scheduler is weighted round robin scheduler. The “MessageServiceProperties” bean is applied at run time and can be changed at runtime.
+ A scheduler can be optionally injected to this context binding it to a specific QOS. If scheduler is not specified, default scheduler is weighted round robin scheduler. The “MessageServiceProperties” bean is applied at run time and can be changed at runtime.
 
 
 5. Every application that wires in either InboundMessagingChannel or OutboundMessagingChannel bean is required to provision MessageService bean.
