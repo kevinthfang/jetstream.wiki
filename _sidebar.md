@@ -2,3 +2,4 @@
 * [**Architecture**](../wiki/Architecture)
 * [**Tutorial**](../wiki/Jetstream-Tutorial)
 * [**Off-the-shelf Components**](../wiki/Off-The-Shelf-Components)
+* [**Pulsar Real Time Analytics**](https://github.com/pulsarIO/realtime-analytics/wiki)
