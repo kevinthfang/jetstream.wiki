@@ -1,6 +1,6 @@
 # Introduction
 
-This [archtype](../tree/master/archetype) will create a sample app. The App will have a InboundMessageing channel, Sample Processor and OutboundMessaging Channel. It also generates Dockerfile and script for start the app inside the docker container.
+This [archtype](../tree/master/archetype) will create a sample app. The App will have a InboundMessaging channel, Sample Processor and OutboundMessaging Channel. It also generates Dockerfile and script for start the app inside the docker container.
 
 # Create a new app
 mvn archetype:generate  -DarchetypeGroupId=com.ebay.jetstream.archetype -DarchetypeArtifactId=simpleapp -DarchetypeVersion=4.0.0
