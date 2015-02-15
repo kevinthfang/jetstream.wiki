@@ -118,3 +118,8 @@ It means the configuration will be push to all running apps.
 1. Check the console log when the tool runs. It outputs the bean definition, version, application details etc
 2. Check the console log of Jetstream application. You will see bean change event notification along with logs about spring container being updated with the new bean definition.
 3. Monitoring page of every application provides details about config updates received from mongo. - http://machinename:port/config/mongo/MongoDbResource?$format=help
+
+# Tip
+Only the bean with version above the version in app will be take effected.  
+e.g   
+Application have bean1 with version 10 in it's Spring container. When it gets notified that a new version is pushed and the version is lower than the local one. App won't pick it up.
