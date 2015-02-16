@@ -10,3 +10,4 @@
 
 * For applications requiring processing rates of 10000 events per sec we recommend using 4 cores with hyper threading with minimum 12 MB Cache for good performance
 * Do not use IPV6 interfaces or IPV6 stack - Jetstream does not support IPV6 at this point.
+* You must use maven 3.0.5 and higher for building your application with jetstream libraries.
