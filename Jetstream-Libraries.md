@@ -1,4 +1,4 @@
-You will need the following Jetstream Libraries to build Jetstream Applications. These libraries will be made available in the Raptor nexus repo.
+You will need the following Jetstream Libraries to build Jetstream Applications. 
 
 * **jetstreamspring.jar** – Jetstream specific Spring extensions. 
 * **jetstreamcore.jar** – foundation for Jetstream applications – messaging, config and management. 
