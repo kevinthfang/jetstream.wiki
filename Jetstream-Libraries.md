@@ -1,4 +1,4 @@
-You will need the following Jetstream Libraries to build Jetstream Applications. 
+You will need the following Jetstream Libraries to build Jetstream Applications. The libraries can be sourced from maven central.
 
 * **jetstreamspring.jar** – Jetstream specific Spring extensions. 
 * **jetstreamcore.jar** – foundation for Jetstream applications – messaging, config and management. 
