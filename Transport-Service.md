@@ -6,7 +6,7 @@ The Messaging stack currently currently supports two pluggable transport impleme
 
 The messaging stack is shown below.
 
-![messagingstack](./wiki/images/jetstreammessaging.PNG)
+![messagingstack](../wiki/images/jetstreammessaging.PNG)
 
 #Netty transport  
 Netty transport is used to asynchronously send events from a publishing application to a consuming application cluster. It supports a discovery protocol so that the producer side of the stack discovers the consumer application instances for a given root context.
