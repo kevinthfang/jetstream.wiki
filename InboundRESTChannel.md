@@ -1,4 +1,4 @@
-InboundRESTChannel is a specialized Inbound Channel implementation for receiving events over a REST interface. Each InboundRESTChannel binds to a TCP port. Producers can post events to the endpoint using the following URL - "http://<hostname>:<port>/RTBDEventConsumerServlet" by default.However you can add your own servlet and provide a path for accessing the servlet in the "servletDefinitions" section shown below.  
+InboundRESTChannel is a specialized Inbound Channel implementation for receiving events over a REST interface. Each InboundRESTChannel binds to a TCP port. Producers can post events to the endpoint using the following URL - "http://\<hostname\>:<port>/RTBDEventConsumerServlet" by default.However you can add your own servlet and provide a path for accessing the servlet in the "servletDefinitions" section shown below.  
 
 InboundRESTChannel's bean specification is as shown below
 
