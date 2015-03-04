@@ -4,3 +4,4 @@
 * [**Off-the-shelf Components**](../wiki/Off-The-Shelf-Components)
 * [**Pulsar Real Time Analytics**](https://github.com/pulsarIO/realtime-analytics/wiki)
 * [**Pulsar Home**](http://gopulsar.io)
+* [**How to contribute**](../../realtime-analytics/wiki/How-to-contribute)
