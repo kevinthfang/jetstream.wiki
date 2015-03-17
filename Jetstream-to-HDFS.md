@@ -174,6 +174,45 @@ SequenceEventWriterFactory loads the data into sequence files. Here is an exampl
     <!-- [Optional] Link to the transformer which transforms the JestreamEvent to the valueClassName. Default is a JsonEventTransformer -->
     <property name="valueTransformer" ref="yourValueTransformer"></property>
     <!-- [Optional] Compression type of the sequence file. Can be 'NONE', 'RECORD' or 'BLOCK'. Default is 'NONE' -->
-    <property name="compressionType" ref="yourHdfsClient"></property>
+    <property name="compressionType" ref="NONE"></property>
 </bean>
 ```
+
+#### GenericAvroEventWriterFactory
+GenericAvroEventWriterFactory loads the data into avro files using the generic api that avro provides.
+```xml
+<bean id="yourEventWriterFactory"
+    class="com.ebay.jetstream.event.processor.hdfs.writer.GenericAvroEventWriterFactory">
+    <!-- [Required] Link to the transformer which transforms the JestreamEvent to avro GenericRecord. -->
+    <property name="transformer" ref="yourEventTransformer"></property>
+    <!-- [Optional] Content of the avro schema. One of 'schemaContent' or 'schemaLocation' should be specified. -->
+    <property name="schemaContent" value="your schema content"></property>
+    <!-- [Optional] Location of the avro schema file in the class path. If 'schemaContent' is specified then schemaLocation is ignored. -->
+    <property name="schemaLocation" value="your.key.class"></property>
+    <!-- [Optional] Codec that used to create the avro writer. Default is deflate -->
+    <property name="codec" value="deflate"></property>
+    <!-- [Optional] Only used when the codec is deflate. -->
+    <property name="codecLevel" ref="-1"></property>
+</bean>
+```
+
+#### SpecificAvroEventWriterFactory
+SpecificAvroEventWriterFactory loads the data into avro files using the specific api that avro provides.
+```xml
+<bean id="yourEventWriterFactory"
+    class="com.ebay.jetstream.event.processor.hdfs.writer.SpecificAvroEventWriterFactory">
+    <!-- [Required] Full class name of your specific avro class. E.g. the code gen class of avsc.-->
+    <property name="className" ref="your.specific.avro.class"></property>
+    <!-- [Required] Link to the transformer that transforms the JestreamEvent to the class your specified-->
+    <property name="transformer" ref="yourEventTransformer"></property>
+    <!-- [Optional] Content of the avro schema.>
+    <property name="schemaContent" value="your schema content"></property>
+    <!-- [Optional] Location of the avro schema file in the class path. If 'schemaContent' is specified then schemaLocation is ignored. -->
+    <property name="schemaLocation" value="your.key.class"></property>
+    <!-- [Optional] Codec that used to create the avro writer. Default is deflate -->
+    <property name="codec" value="deflate"></property>
+    <!-- [Optional] Only used when the codec is deflate. -->
+    <property name="codecLevel" ref="-1"></property>
+</bean>
+```
+If none of 'schemaContent' and 'schemaLocation' is specified. It will try to call the getClassSchema of your avro class.
