@@ -147,3 +147,5 @@ Now you have completed the configuration for a progress controller. Please notic
 ## Specify your event writer factory
 An EventWriter is used to write a JetstreamEvent into the output stream of the HDFS file. It's an extensible interface for the user to decide their own transformation and serialization logics. 
 Jestream provides build-in EventWriters for text file, sequence file and avro files. To use these build-in writers, you just need to provide a EventTransformer to transform the Jestream event to the right format. The writers will do the serialization for you.
+
+#### TextEventWriterFactory
