@@ -65,3 +65,6 @@ You can specify a config bean for HdfsBatchProcessor, as follows:
     <property name="errorFileSuffix" value=".error" />
 </bean>
 ```
+
+## Specify a progress controller
+A progress controller controls the folder structure in the HDFS. It decides when to move to a new folder, when a folder is completed, what's the names of the folders, what's the additional stats for each files, where to store the stats of each file, etc.
