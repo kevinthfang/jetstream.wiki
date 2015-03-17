@@ -18,11 +18,11 @@ To create a HDFS client, you need to first specify a config bean. This is the sp
 ```xml
 <bean id="yourHdfsClientConfig"
     class="com.ebay.jetstream.event.processor.hdfs.HdfsClientConfig">
-    <!-- url string of your HDFS name node. Required -->
+    <!-- [Required] Url string of your HDFS name node. -->
     <property name="hdfsUrl" value="hdfs://your.hdfs.host:port" />
-    <!-- the user name that has the access to the HDFS. Required -->
+    <!-- [Required] The user name that has the access to the HDFS. -->
     <property name="user" value="user1" />
-    <!-- properties of hadoop Configuration. Optional. -->
+    <!-- [Optional] Properties of hadoop Configuration. -->
     <property name="hadoopProperties">
         <props>
             <prop key="dfs.datanode.socket.write.timeout">60000</prop>
@@ -86,7 +86,7 @@ This is the spring configuration to specify a config bean for TimeBasedProgressC
     <property name="folderPathFormat" value="yyyyMMdd/HH_mm" />
     <!-- When there is no previous folders. The controller will sample the events to caculate the current time slot. How many events will the controller take 1 sample across. Optional, default is 50 -->
     <property name="eventSampleFactor" value="50" />
-    <!-- The unique name of this controller. Used for identifying the path of this controller in the progress store. -->
+    <!-- The unique name of this controller. Used for identifying the path of this controller in the progress store. Required. -->
     <property name="identifier" value="processor1" />
     <!-- Data center of this node. Used in the path in the progress store -->
     <property name="dataCenter" value="dc1" />
