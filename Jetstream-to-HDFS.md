@@ -41,3 +41,27 @@ You can then create a Hdfs client bean using the config bean
 ```
 
 A HdfsClient hold the file system client of the HDFS library and encapsulate the api to HDFS. If you have multiple HdfsBatchProcessor instances. Your instances can share the same HdfsClient.
+
+## Configure your HDFS processor
+You can specify a config bean for HdfsBatchProcessor, as follows:
+```xml
+<bean id="yourHdfsBatchProcessorConfig"
+    class="com.ebay.jetstream.event.processor.hdfs.HdfsBatchProcessorConfig">
+    <!-- The output folder in HDFS. Required -->
+    <property name="outputFolder" value="/your/output" />
+    <!-- The working folder in HDFS, which stores the tmp files. Required -->
+    <property name="workingFolder" value="/your/working" />
+    <!-- The working folder in HDFS, which stores the error files. Required only when logErrorEvents is true -->
+    <property name="errorFolder" value="/your/error" />
+    <!-- When HDFS can't be accessed, how long will it wait to retry. Optional, default is 60000. -->
+    <property name="waitForFsAvaliableInMs" value="60000" />
+    <!-- How long will it wait after each HDFS file is finished and closed. Optional, defualt is 2000-->
+    <property name="waitForFileCloseInMs" value="2000" />
+    <!-- Whether error events should be saved. Optional, defualt is true-->
+    <property name="logErrorEvents" value="true" />
+    <!-- The interval of the success check task. The task checks whether a folder should be completed Optional, defualt is 300000-->
+    <property name="successCheckInterval" value="300000" />
+    <!-- The suffix of the error file. Optional, defualt is '.error'-->
+    <property name="errorFileSuffix" value=".error" />
+</bean>
+```
