@@ -9,7 +9,7 @@ The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbou
 # Capabilities
 * **No Data Loss**. HdfsBatchProcesser takes the at-least-once strategy to load the data. It only commits the offset of the upstream channel when it successfully end a file. If any exeption or and rebalance happens. The offset will not be committed. So that the missed events could be resent.
 * **Avoid duplication**. HdfsBatchProcessor has 2 features to avoid the duplication. One is that it writes the data to a tmp file and rename the file to the dest file only before the offset commit. Another is that it checks the offset of each event and try to avoid the duplicated offsets.
-* **Extensible progress control**. The HdfsBatchProcessor isolates the progress control (when to start/end a folder, how to mark a folder as completed, how to orginize the stats, etc.) apart from the data loading. So that the user can implemetes their own way to organize the folders and stats.
+* **Extensible progress control**. The HdfsBatchProcessor coordinates the data loading from each working host. And it isolates the progress controlling of the data loading (when to start/end a folder, how to mark a folder as completed, how to orginize the stats, etc.) apart from the data loading. So that the user can implemetes their own way to organize the folders and stats.
 * **Extensible event transformation**. The HdfsBatchProcessor provides and extensible way to let the user control how to transform the jetstream event to the destination data format. It provides some build-in ones like text, sequence file and avro transformations.
 
 # User Guide
@@ -69,4 +69,5 @@ You can specify a config bean for HdfsBatchProcessor, as follows:
 ## Specify a progress controller
 A progress controller controls the folder structure in the HDFS. It decides when to move to a new folder, when a folder is completed, what's the names of the folders, what's the additional stats for each files, where to store the stats of each file, etc. The progress controller is an extensible interface that is opened to the users. So that the users can decides their own logics. 
 
-Jetstream provides a build-in progress controller: TimeBasedProgressController. The TimeBasedProgressController organizes the folders by the timestamp of the events. 
+Jetstream provides a build-in progress controller: TimeBasedProgressController. The TimeBasedProgressController organizes the folders by the timestamp of the events. It store the data in the folder structure like yyyyMMdd/HH_mm (User can specify their own format). It checks whether the data loading of one time slot is finished by every working node. If the data loading is finished, it generates the success file for that time slot. It also caches the stats of each file in the progress store. And aggregate the stats to the final success file.
+
