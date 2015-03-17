@@ -1,3 +1,5 @@
+![Overview](../wiki/images/jetstream-hdfs-flow.png?raw=true)
+
 Jetstream provides HdfsBatchProcessor to support the capabilities of loading data to Hadoop HDFS.
 
 HdfsBatchProcessor is an implementation of AbstractBatchEventProcessor {{link}}, which supports the full capability of the Jetstream batch processing. For the details of the batch processing please goto this {{link}} page. HdfsBatchProcessor loads the data from different partitions into different files in HDFS. It provides several extension points to let the user control how to oganize the folder structure in HDFS, what's the format of the data in HDFS, how to convert from the Jetstream event to that format, etc.
