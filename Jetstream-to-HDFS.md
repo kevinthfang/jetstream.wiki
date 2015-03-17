@@ -13,3 +13,29 @@ The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbou
 * **Extensible event transformation**. The HdfsBatchProcessor provides and extensible way to let the user control how to transform the jetstream event to the destination data format. It provides some build-in ones like text, sequence file and avro transformations.
 
 # User Guide
+## Create a HDFS client bean
+To create a HDFS client, you need to first specify a config bean. This is the spring configuration.
+```xml
+<bean id="yourHdfsClientConfig"
+    class="com.ebay.jetstream.event.processor.hdfs.HdfsClientConfig">
+    <!-- url string of your HDFS name node. Required -->
+    <property name="hdfsUrl" value="hdfs://your.hdfs.host:port" />
+    <!-- the user name that has the access to the HDFS. Required -->
+    <property name="user" value="user1" />
+    <!-- properties of hadoop Configuration. Optional. -->
+    <property name="hadoopProperties">
+        <props>
+            <prop key="dfs.datanode.socket.write.timeout">60000</prop>
+            <prop key="dfs.replication">3</prop>
+            <prop key="dfs.support.append">true</prop>
+        </props>
+    </property>
+</bean>
+```
+
+This is the spring configuration to specify a Hdfs client bean.
+```xml
+<bean id="yourHdfsClient" class="com.ebay.jetstream.event.processor.hdfs.HdfsClient">
+    <property name="config" ref="yourHdfsClientConfig" />
+</bean>
+```
