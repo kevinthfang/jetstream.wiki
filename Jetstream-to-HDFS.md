@@ -67,4 +67,6 @@ You can specify a config bean for HdfsBatchProcessor, as follows:
 ```
 
 ## Specify a progress controller
-A progress controller controls the folder structure in the HDFS. It decides when to move to a new folder, when a folder is completed, what's the names of the folders, what's the additional stats for each files, where to store the stats of each file, etc.
+A progress controller controls the folder structure in the HDFS. It decides when to move to a new folder, when a folder is completed, what's the names of the folders, what's the additional stats for each files, where to store the stats of each file, etc. The progress controller is an extensible interface that is opened to the users. So that the users can decides their own logics. 
+
+Jetstream provides a build-in progress controller: TimeBasedProgressController. The TimeBasedProgressController organizes the folders by the timestamp of the events. 
