@@ -7,3 +7,5 @@ HdfsBatchProcessor is an implementation of AbstractBatchEventProcessor {{link}},
 The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbound channel is the source of the data that can be loaded to HDFS. A typical batch inbound channel is the InboundKafkaChannel, which consumes data from Kafka. For the details of InboundKafkaChannel, please goto this {{link}} page.
 
 #Capabilities
+* **No Data Loss**. HdfsBatchProcesser takes the at-least-once strategy to load the data. It only commits the offset of the upstream channel when it successfully end a file. If any exeption or and rebalance happens. The offset will not be committed. So that the missed events could be resent.
+* **Avoid duplication**。 HdfsBatchProcessor has 2 features to avoid the duplication. One is that it writes the data to a tmp file and rename the file to the dest file only before the offset commit. Another is that it checks the offset of each event and try to avoid the duplicated offsets.
