@@ -1,4 +1,4 @@
-![Overview](../wiki/images/jetstream-hdfs-flow.png?raw=true)
+![Overview](../wiki/images/jetstream_hdfs_flow.png?raw=true)
 
 Jetstream provides HdfsBatchProcessor to support the capabilities of loading data to Hadoop HDFS.
 
