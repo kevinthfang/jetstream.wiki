@@ -205,7 +205,7 @@ SpecificAvroEventWriterFactory loads the data into avro files using the specific
     <property name="className" ref="your.specific.avro.class"></property>
     <!-- [Required] Link to the transformer that transforms the JestreamEvent to the class your specified-->
     <property name="transformer" ref="yourEventTransformer"></property>
-    <!-- [Optional] Content of the avro schema.>
+    <!-- [Optional] Content of the avro schema.-->
     <property name="schemaContent" value="your schema content"></property>
     <!-- [Optional] Location of the avro schema file in the class path. If 'schemaContent' is specified then schemaLocation is ignored. -->
     <property name="schemaLocation" value="your.key.class"></property>
@@ -216,3 +216,32 @@ SpecificAvroEventWriterFactory loads the data into avro files using the specific
 </bean>
 ```
 If none of 'schemaContent' and 'schemaLocation' is specified. It will try to call the getClassSchema of your avro class.
+
+## Specify your FileNameResolver
+You need a FileNameResolver to generate the file names for each tmp file and each output file. Jetstream provides a default one to generate file names like:
+tmp file: prefix-topic-partition-startOffset.tmp
+output file: prefix-topic-partition-startOffset-endOffset.suffix
+```xml
+<bean id="yourFileNameResolver"
+    class="com.ebay.jetstream.event.processor.hdfs.DefaultFileNameResolver">
+    <!-- [Optional] Default is ''. -->
+    <property name="fileNamePrefix" value=""></property>
+    <!-- [Optional] Default is ''. -->
+    <property name="fileNameSuffix" value=".avro"></property>
+</bean>
+```
+
+## Specify your HdfsBatchProcessor
+Here is the spring configuration to specify your HdfsBatchProcessor
+```xml
+<bean id="yourHdfsBatchProcessor"
+    class="com.ebay.jetstream.event.processor.hdfs.HdfsBatchProcessor">
+    <property name="config" value="yourHdfsBatchProcessorConfig"></property>
+    <property name="hdfs" value="yourHdfsClient"></property>
+    <property name="progressController" value="yourProgressController"></property>
+    <property name="writerFactory" value="yourEventWriterFactory"></property>
+    <!-- [Optional] Similar as writerFactory, used to generate the error file. Default is an SequenceEventWriterFactory with all default configuration -->
+    <property name="errorWriterFactory" value="yourErrorEventWriterFactory"></property>
+    <property name="fileNameResolver" value="yourFileNameResolver"></property>
+</bean>
+```
