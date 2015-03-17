@@ -47,21 +47,21 @@ You can specify a config bean for HdfsBatchProcessor, as follows:
 ```xml
 <bean id="yourHdfsBatchProcessorConfig"
     class="com.ebay.jetstream.event.processor.hdfs.HdfsBatchProcessorConfig">
-    <!-- The output folder in HDFS. Required -->
+    <!-- [Required] The output folder in HDFS. -->
     <property name="outputFolder" value="/your/output" />
-    <!-- The working folder in HDFS, which stores the tmp files. Required -->
+    <!-- [Required] The working folder in HDFS, which stores the tmp files. -->
     <property name="workingFolder" value="/your/working" />
-    <!-- The working folder in HDFS, which stores the error files. Required only when logErrorEvents is true -->
+    <!-- [Optional] The working folder in HDFS, which stores the error files. Required only when logErrorEvents is true -->
     <property name="errorFolder" value="/your/error" />
-    <!-- When HDFS can't be accessed, how long will it wait to retry. Optional, default is 60000. -->
+    <!-- [Optional] When HDFS can't be accessed, how long will it wait to retry. Default is 60000. -->
     <property name="waitForFsAvaliableInMs" value="60000" />
-    <!-- How long will it wait after each HDFS file is finished and closed. Optional, defualt is 2000-->
+    <!-- [Optional] How long will it wait after each HDFS file is finished and closed. Defualt is 2000-->
     <property name="waitForFileCloseInMs" value="2000" />
-    <!-- Whether error events should be saved. Optional, defualt is true-->
+    <!-- [Optional] Whether error events should be saved. Defualt is true-->
     <property name="logErrorEvents" value="true" />
-    <!-- The interval of the success check task. The task checks whether a folder should be completed Optional, defualt is 300000-->
+    <!-- [Optional] The interval of the success check task. The task checks whether a folder should be completed. Defualt is 300000-->
     <property name="successCheckInterval" value="300000" />
-    <!-- The suffix of the error file. Optional, defualt is '.error'-->
+    <!-- [Optional] The suffix of the error file. Defualt is '.error'-->
     <property name="errorFileSuffix" value=".error" />
 </bean>
 ```
@@ -76,32 +76,32 @@ This is the spring configuration to specify a config bean for TimeBasedProgressC
 ```xml
 <bean id="yourTimeBasedProgressControllerConfig"
     class="com.ebay.jetstream.event.processor.hdfs.progress.TimeBasedProgressControllerConfig">
-    <!-- The key of the timestamp property in the jetstream event. Optional, if it is not specified, the controller uses the system timestamp when the event is passed to the processor-->
+    <!-- [Optional] The key of the timestamp property in the jetstream event. If it is not specified, the controller uses the system timestamp when the event is passed to the processor-->
     <property name="timestampKey" value="timestamp" />
-    <!-- The interval of each folder. Optional, default is 3600000 (1 hour)-->
+    <!-- [Optional] The interval of each folder. Default is 3600000 (1 hour)-->
     <property name="folderIntervalInMs" value="3600000" />
-    <!-- This controls when to move to the next folder. If the ratio of the event from next time slot excceed this, the controller will tell the processor to move to the next folder. Optional, default is 0.3-->
+    <!-- [Optional] This controls when to move to the next folder. If the ratio of the event from next time slot excceed this, the controller will tell the processor to move to the next folder. Default is 0.3-->
     <property name="moveToNextRatio" value="0.3" />
-    <!-- The format of the folder, in the Java date format. Optional, defualt is 'yyyyMMdd/HH_mm' -->
+    <!-- [Optional] The format of the folder, in the Java date format. Defualt is 'yyyyMMdd/HH_mm' -->
     <property name="folderPathFormat" value="yyyyMMdd/HH_mm" />
-    <!-- When there is no previous folders. The controller will sample the events to caculate the current time slot. How many events will the controller take 1 sample across. Optional, default is 50 -->
+    <!-- [Optional] When there is no previous folders. The controller will sample the events to caculate the current time slot. How many events will the controller take 1 sample across. Default is 50 -->
     <property name="eventSampleFactor" value="50" />
-    <!-- The unique name of this controller. Used for identifying the path of this controller in the progress store. Required. -->
+    <!-- [Required] The unique name of this controller. Used for identifying the path of this controller in the progress store. -->
     <property name="identifier" value="processor1" />
-    <!-- Data center of this node. Used in the path in the progress store -->
+    <!-- [Required] Data center of this node. Used in the path in the progress store -->
     <property name="dataCenter" value="dc1" />
-    <!-- How many folders will the controller look backward for the success check. The controller could check several times for each folder to make sure the success file is generated.-->
+    <!-- [Optinal] How many folders will the controller look backward for the success check. The controller could check several times for each folder to make sure the success file is generated. Defualt is 6-->
     <property name="successCheckCount" value="6" />
-    <!-- The name of the success file -->
+    <!-- [Optinal] The name of the success file. Defualt is '_SUCCESS' -->
     <property name="successFileName" value="_SUCCESS" />
-    <!-- The total topics the controller need to go through when it checks success of each folder. -->
+    <!-- [Required] The total topics the controller need to go through when it checks success of each folder. -->
     <property name="totalTopics">
         <list>
             <value>topic1</value>
             <value>topic2</value>
         </list>
     </property>
-    <!-- The total data centers the controller need to go through when it checks success of each folder. -->
+    <!-- [Required] The total data centers the controller need to go through when it checks success of each folder. -->
     <property name="totalDataCenters">
         <list>
             <value>dc1</value>
