@@ -110,3 +110,24 @@ This is the spring configuration to specify a config bean for TimeBasedProgressC
     </property>
 </bean>
 ```
+
+### Specify a progress store
+A progress store is a shared storage that different nodes can use to coordinate the completion of each folder. The progress controller from each node stores key messages in the store, to decide if a folder is completed. It can also be used to store the stats of each file.
+Jetstream provides a build-in progress store - ZkProgressStore. It uses Zookeeper as the shared storage. You can implement their own store if you want.
+This is the spring configuration to specify a progress store.
+```xml
+<bean id="yourProgressStore"
+    class="com.ebay.jetstream.event.processor.hdfs.progress.ZkProgressStore">
+    <!-- [Required] The host of the zookeeper. -->
+    <property name="zkHosts" value="127.0.0.1:2181" />
+    <!-- [Optinal] Connection timeout configuration of zookeeper connection. Default is 20000. -->
+    <property name="connectionTimeoutMs" value="20000" />
+    <!-- [Optinal] Connection timeout configuration of zookeeper connection. Defualt is 30000. -->
+    <property name="sessionTimeoutMs" value="30000" />
+    <!-- [Optinal] Retry times when zookeeper errors happens. Default is 3 -->
+    <property name="retryTimes" value="3" />
+    <!-- [Optinal] Sleep time between each retries when zookeeper error happens. Default is 30000. -->
+    <property name="sleepMsBetweenRetries" value="30000" />
+</bean>
+```
+
