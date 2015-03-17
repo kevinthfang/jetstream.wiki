@@ -71,3 +71,31 @@ A progress controller controls the folder structure in the HDFS. It decides when
 
 Jetstream provides a build-in progress controller: TimeBasedProgressController. The TimeBasedProgressController organizes the folders by the timestamp of the events. It store the data in the folder structure like yyyyMMdd/HH_mm (User can specify their own format). It checks whether the data loading of one time slot is finished by every working node. If the data loading is finished, it generates the success file for that time slot. It also caches the stats of each file in the progress store. And aggregate the stats to the final success file.
 
+### Configure a TimeBasedProgressController
+This is the spring configuration to specify a config bean for TimeBasedProgressController.
+```xml
+<bean id="yourTimeBasedProgressControllerConfig"
+    class="com.ebay.jetstream.event.processor.hdfs.progress.TimeBasedProgressControllerConfig">
+    <property name="timestampKey" value="timestamp" />
+    <property name="folderIntervalInMs" value="3600000" />
+    <property name="moveToNextRatio" value="0.5" />
+    <property name="folderPathFormat" value="yyyyMMdd/HH_mm" />
+    <property name="eventSampleFactor" value="50" />
+    <property name="identifier" value="processor1" />
+    <property name="dataCenter" value="dc1" />
+    <property name="successCheckCount" value="6" />
+    <property name="successFileName" value="_SUCCESS" />
+    <property name="totalTopics">
+        <list>
+            <value>topic1</value>
+            <value>topic2</value>
+        </list>
+    </property>
+    <property name="totalDataCenters">
+        <list>
+            <value>dc1</value>
+            <value>dc2</value>
+        </list>
+    </property>
+</bean>
+```
