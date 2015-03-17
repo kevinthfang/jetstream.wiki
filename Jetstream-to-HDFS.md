@@ -12,4 +12,4 @@ The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbou
 * **Extensible progress control**. The HdfsBatchProcessor isolates the progress control (when to start/end a folder, how to mark a folder as completed, how to orginize the stats, etc.) apart from the data loading. So that the user can implemetes their own way to organize the folders and stats.
 * **Extensible event transformation**. The HdfsBatchProcessor provides and extensible way to let the user control how to transform the jetstream event to the destination data format. It provides some build-in ones like text, sequence file and avro transformations.
 
-# How to use it.
+# User Guide
