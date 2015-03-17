@@ -33,9 +33,11 @@ To create a HDFS client, you need to first specify a config bean. This is the sp
 </bean>
 ```
 
-This is the spring configuration to specify a Hdfs client bean.
+You can then create a Hdfs client bean using the config bean
 ```xml
 <bean id="yourHdfsClient" class="com.ebay.jetstream.event.processor.hdfs.HdfsClient">
     <property name="config" ref="yourHdfsClientConfig" />
 </bean>
 ```
+
+A HdfsClient hold the file system client of the HDFS library and encapsulate the api to HDFS. If you have multiple HdfsBatchProcessor instances. Your instances can share the same HdfsClient.
