@@ -76,21 +76,32 @@ This is the spring configuration to specify a config bean for TimeBasedProgressC
 ```xml
 <bean id="yourTimeBasedProgressControllerConfig"
     class="com.ebay.jetstream.event.processor.hdfs.progress.TimeBasedProgressControllerConfig">
+    <!-- The key of the timestamp property in the jetstream event. Optional, if it is not specified, the controller uses the system timestamp when the event is passed to the processor-->
     <property name="timestampKey" value="timestamp" />
+    <!-- The interval of each folder. Optional, default is 3600000 (1 hour)-->
     <property name="folderIntervalInMs" value="3600000" />
-    <property name="moveToNextRatio" value="0.5" />
+    <!-- This controls when to move to the next folder. If the ratio of the event from next time slot excceed this, the controller will tell the processor to move to the next folder. Optional, default is 0.3-->
+    <property name="moveToNextRatio" value="0.3" />
+    <!-- The format of the folder, in the Java date format. Optional, defualt is 'yyyyMMdd/HH_mm' -->
     <property name="folderPathFormat" value="yyyyMMdd/HH_mm" />
+    <!-- When there is no previous folders. The controller will sample the events to caculate the current time slot. How many events will the controller take 1 sample across. Optional, default is 50 -->
     <property name="eventSampleFactor" value="50" />
+    <!-- The unique name of this controller. Used for identifying the path of this controller in the progress store. -->
     <property name="identifier" value="processor1" />
+    <!-- Data center of this node. Used in the path in the progress store -->
     <property name="dataCenter" value="dc1" />
+    <!-- How many folders will the controller look backward for the success check. The controller could check several times for each folder to make sure the success file is generated.-->
     <property name="successCheckCount" value="6" />
+    <!-- The name of the success file -->
     <property name="successFileName" value="_SUCCESS" />
+    <!-- The total topics the controller need to go through when it checks success of each folder. -->
     <property name="totalTopics">
         <list>
             <value>topic1</value>
             <value>topic2</value>
         </list>
     </property>
+    <!-- The total data centers the controller need to go through when it checks success of each folder. -->
     <property name="totalDataCenters">
         <list>
             <value>dc1</value>
