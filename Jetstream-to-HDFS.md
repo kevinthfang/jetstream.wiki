@@ -10,7 +10,7 @@ The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbou
 * **No Data Loss**. HdfsBatchProcesser takes the at-least-once strategy to load the data. It only commits the offset of the upstream channel when it successfully end a file. If any exeption or and rebalance happens. The offset will not be committed. So that the missed events could be resent.
 * **Avoid duplication**. HdfsBatchProcessor has 2 features to avoid the duplication. One is that it writes the data to a tmp file and rename the file to the dest file only before the offset commit. Another is that it checks the offset of each event and try to avoid the duplicated offsets.
 * **Extensible progress control**. The HdfsBatchProcessor coordinates the data loading from each working host. And it isolates the progress controlling of the data loading (when to start/end a folder, how to mark a folder as completed, how to orginize the stats, etc.) apart from the data loading. So that the user can implemetes their own way to organize the folders and stats.
-* **Extensible event transformation**. The HdfsBatchProcessor provides and extensible way to let the user control how to transform the jetstream event to the destination data format. It provides some build-in ones like text, sequence file and avro transformations.
+* **Extensible event transformation and serialization **. The HdfsBatchProcessor provides and extensible way to let the user control how to transform the jetstream event to the destination data format and how to serialize the event to the HDFS files. It provides build-in event writers for text, sequence file and avro format.
 
 # User Guide
 ## Create a HDFS client bean
@@ -145,3 +145,5 @@ This is the spring configuration to specify a progress controller.
 Now you have completed the configuration for a progress controller. Please notice that the progress controller only controls when to move to the next folder. About when to close a file and start a new one. It's controlled by the upstream batch inbound channel. It's related to the offset commit. When the channel wants to commit the offset it calls the onStreamTermination of the HdfsBatchProcessor. Then the HdfsBatchProcessor ends a file and start a new one. 
 
 ## Specify your event writer factory
+An EventWriter is used to write a JetstreamEvent into the output stream of the HDFS file. It's an extensible interface for the user to decide their own transformation and serialization logics. 
+Jestream provides build-in EventWriters for text file, sequence file and avro files. To use these build-in writers, you just need to provide a EventTransformer to transform the Jestream event to the right format. The writers will do the serialization for you.
