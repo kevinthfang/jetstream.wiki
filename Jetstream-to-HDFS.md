@@ -131,3 +131,17 @@ This is the spring configuration to specify a progress store.
 </bean>
 ```
 
+### Specify a progress controller
+This is the spring configuration to specify a progress controller.
+```xml
+<bean id="yourProgressController"
+    class="com.ebay.jetstream.event.processor.hdfs.progress.TimeBasedProgressController">
+    <property name="config" value="yourTimeBasedProgressControllerConfig" />
+    <property name="store" value="yourProgressStore" />
+    <property name="hdfs" value="yourHdfsClient" />
+</bean>
+```
+
+Now you have completed the configuration for a progress controller. Please notice that the progress controller only controls when to move to the next folder. About when to close a file and start a new one. It's controlled by the upstream batch inbound channel. It's related to the offset commit. When the channel wants to commit the offset it calls the onStreamTermination of the HdfsBatchProcessor. Then the HdfsBatchProcessor ends a file and start a new one. 
+
+## Specify your event writer factory
