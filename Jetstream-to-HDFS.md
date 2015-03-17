@@ -146,6 +146,34 @@ Now you have completed the configuration for a progress controller. Please notic
 
 ## Specify your event writer factory
 An EventWriter is used to write a JetstreamEvent into the output stream of the HDFS file. It's an extensible interface for the user to decide their own transformation and serialization logics. 
-Jestream provides build-in EventWriters for text file, sequence file and avro files. To use these build-in writers, you just need to provide a EventTransformer to transform the Jestream event to the right format. The writers will do the serialization for you.
+Jestream provides build-in EventWriters for text file, sequence file and avro files. To use these build-in writers, you just need to provide EventTransformers to transform the Jestream event to the right format. The writers will do the serialization for you.
 
 #### TextEventWriterFactory
+TextEventWriterFactory save the data as text files. Here is an example of using it. 
+```xml
+<bean id="yourEventWriterFactory"
+    class="com.ebay.jetstream.event.processor.hdfs.writer.TextEventWriterFactory">
+    <property name="transformer" ref="yourEventTransformer"></property>
+</bean>
+```
+You need to specify a EventTransformer implementation which transforms a Jestream event to a String.
+
+#### SequenceEventWriterFactory
+SequenceEventWriterFactory loads the data into sequence files. Here is an example of using it.
+```xml
+<bean id="yourEventWriterFactory"
+    class="com.ebay.jetstream.event.processor.hdfs.writer.SequenceEventWriterFactory">
+    <!-- [Required] Link to the HdfsClient. The configuration of the HdfsClient can be used to created the sequence file. -->
+    <property name="hdfs" ref="yourHdfsClient"></property>
+    <!-- [Optional] Full class name of your key class. Default is org.apache.hadoop.io.NullWritable -->
+    <property name="keyClassName" value="your.key.class"></property>
+    <!-- [Optional] Full class name of your value class. Default is org.apache.hadoop.io.Text -->
+    <property name="valueClassName" value="your.value.class"></property>
+    <!-- [Optional] Link to the transformer which transforms the JestreamEvent to the keyClassName. Default is a transformer which always returns NullWritable -->
+    <property name="keyTransformer" ref="yourKeyTransformer"></property>
+    <!-- [Optional] Link to the transformer which transforms the JestreamEvent to the valueClassName. Default is a JsonEventTransformer -->
+    <property name="valueTransformer" ref="yourValueTransformer"></property>
+    <!-- [Optional] Compression type of the sequence file. Can be 'NONE', 'RECORD' or 'BLOCK'. Default is 'NONE' -->
+    <property name="compressionType" ref="yourHdfsClient"></property>
+</bean>
+```
