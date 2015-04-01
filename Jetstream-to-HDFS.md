@@ -9,8 +9,8 @@ The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbou
 # Capabilities
 * **No Data Loss**. HdfsBatchProcesser takes the at-least-once strategy to load the data. It only commits the offset of the upstream channel when it successfully end a file. If any exeption or and rebalance happens. The offset will not be committed. So that the missed events could be resent.
 * **Avoid duplication**. HdfsBatchProcessor has 2 features to avoid the duplication. One is that it writes the data to a tmp file and rename the file to the dest file only before the offset commit. Another is that it checks the offset of each event and try to avoid the duplicated offsets.
-* **Extensible progress control**. The HdfsBatchProcessor coordinates the data loading from each working host. And it isolates the progress controlling of the data loading (when to start/end a folder, how to mark a folder as completed, how to orginize the stats, etc.) apart from the data loading. So that the user can implemetes their own way to organize the folders and stats.
-* **Extensible event transformation and serialization**. The HdfsBatchProcessor provides and extensible way to let the user control how to transform the jetstream event to the destination data format and how to serialize the event to the HDFS files. It provides build-in event writers for text, sequence file and avro format.
+* **batch listeners**. The HdfsBatchProcessor provides batch listeners to let the users add their own logics during the data loading to HDFS. E.g. users can add stats during the data loading and output the stats into some store. Jetstream provides several build-in listeners to record stats.
+* **Extensible event serialization**. The HdfsBatchProcessor provides and extensible way to let the user control how to transform the jetstream event to the destination data format and how to serialize the event to the HDFS files. It provides build-in event writers for text, sequence file and avro format.
 
 # User Guide
 ## Create a HDFS client bean
