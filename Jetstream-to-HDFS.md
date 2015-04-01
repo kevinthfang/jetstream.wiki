@@ -12,6 +12,10 @@ The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbou
 * **batch listeners**. The HdfsBatchProcessor provides batch listeners to let the users add their own logics during the data loading to HDFS. E.g. users can add stats during the data loading and output the stats into some store. Jetstream provides several build-in listeners to record stats.
 * **Extensible event serialization**. The HdfsBatchProcessor provides and extensible way to let the user control how to transform the jetstream event to the destination data format and how to serialize the event to the HDFS files. It provides build-in event writers for text, sequence file and avro format.
 
+# Implementation
+![UML](../wiki/kevinthfang/jetstream/images/jetstream-hdfs-uml.png)
+
+
 # User Guide
 ## Create a HDFS client bean
 To create a HDFS client, you need to first specify a config bean. This is the spring configuration.
