@@ -13,7 +13,7 @@ The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbou
 * **Extensible event serialization**. The HdfsBatchProcessor provides and extensible way to let the user control how to transform the jetstream event to the destination data format and how to serialize the event to the HDFS files. It provides build-in event writers for text, sequence file and avro format.
 
 # Implementation
-![UML](../wiki/kevinthfang/jetstream/images/jetstream-hdfs-uml.png)
+![UML](../wiki/images/jetstream-hdfs-uml.png)
 
 
 # User Guide
