@@ -26,8 +26,6 @@ FolderResolver decides the key part of the folder structure of the files that ar
 * **eventType** is decided when configuring the EventWriter, which will be explained later.
 * **destFileName** is the fileName of each eventType. the pattern is {prefix}topic-partition-startOffset-endOffset{suffix}
 
-Jetstream provides build-in FolderResolvers like SystemTimeFolderResolver, which decides folders based on the system time that the events are written to HDFS. And EventTimestampFolderResolver, which decides folders based on the a timestamp property in the JetstreamEvent.
-
 EventWriter controls the data serialization to HDFS. It's extensible, so the you can writer the JetstreamEvent as anything you want to the HDFS. Jetstream provides several build-in EventWriters, which write the data as text file, sequence file or avro file. For each files the EventWriter creates one instance which holds the stream to the file. Different EventWriters has different configurations. Which will be covered later in this doc.
 
 BatchListener allow your to add you own logic during the lifecycle of the data loading. It provides several method when a file is created, closed or dropped, and when an event is written or dropped. Jestream provides some build-in listeners to record the stats of each file. You can extends the BaseStatsRecorder and write the stats to your own stores. And if you are using EventTimestampFolderResolver, you can use EventTsBasedSuccessChecker. This is a more complex implementation which stores stats into ZooKeeper and coordinates the completion of each nodes. If a folder is totally completed, it creates a _SUCCESS file with all the stats to that folder.
@@ -73,114 +71,52 @@ You can specify a config bean for HdfsBatchProcessor, as follows:
     <property name="errorFolder" value="/your/error" />
     <!-- [Optional] When HDFS can't be accessed, how long will it wait to retry. Default is 60000. -->
     <property name="waitForFsAvaliableInMs" value="60000" />
-    <!-- [Optional] How long will it wait after each HDFS file is finished and closed. Defualt is 2000-->
-    <property name="waitForFileCloseInMs" value="2000" />
     <!-- [Optional] Whether error events should be saved. Defualt is true-->
     <property name="logErrorEvents" value="true" />
-    <!-- [Optional] The interval of the success check task. The task checks whether a folder should be completed. Defualt is 300000-->
-    <property name="successCheckInterval" value="300000" />
     <!-- [Optional] The suffix of the error file. Defualt is '.error'-->
     <property name="errorFileSuffix" value=".error" />
 </bean>
 ```
 
-## Specify a progress controller
-A progress controller controls the folder structure in the HDFS. It decides when to move to a new folder, when a folder is completed, what's the names of the folders, what's the additional stats for each files, where to store the stats of each file, etc. The progress controller is an extensible interface that is opened to the users. So that the users can decides their own logics. 
+## Specify a FolderResolver
+Jetstream provides 2 build-in FolderResolvers. On is SystemTimeFolderResolver, which decides folders based on the system time that the events are written to HDFS. The other one is EventTimestampFolderResolver, which decides folders based on the a timestamp property in the JetstreamEvent. You can also implements your own FolderResolver and configure it in the spring context.
 
-Jetstream provides a build-in progress controller: TimeBasedProgressController. The TimeBasedProgressController organizes the folders by the timestamp of the events. It store the data in the folder structure like yyyyMMdd/HH_mm (User can specify their own format). It checks whether the data loading of one time slot is finished by every working node. If the data loading is finished, it generates the success file for that time slot. It also caches the stats of each file in the progress store. And aggregate the stats to the final success file.
-
-### Configure a TimeBasedProgressController
-This is the spring configuration to specify a config bean for TimeBasedProgressController.
+### Configure a FolderResolver
+This is the spring configuration to specify a config bean for EventTimestampFolderResolver.
 ```xml
-<bean id="yourTimeBasedProgressControllerConfig"
-    class="com.ebay.jetstream.event.processor.hdfs.progress.TimeBasedProgressControllerConfig">
+<bean id="yourFolderResolver"
+    class="com.ebay.jetstream.event.processor.hdfs.resolver.EventTimestampFolderResolver">
     <!-- [Optional] The key of the timestamp property in the jetstream event. If it is not specified, the controller uses the system timestamp when the event is passed to the processor-->
     <property name="timestampKey" value="timestamp" />
     <!-- [Optional] The interval of each folder. Default is 3600000 (1 hour)-->
     <property name="folderIntervalInMs" value="3600000" />
-    <!-- [Optional] This controls when to move to the next folder. If the ratio of the event from next time slot excceed this, the controller will tell the processor to move to the next folder. Default is 0.3-->
-    <property name="moveToNextRatio" value="0.3" />
+    <!-- [Optional] This controls when to move to the next folder. If the ratio of the event from next time slot excceed this, the controller will tell the processor to move to the next folder. Default is 0.2-->
+    <property name="moveToNextRatio" value="0.2" />
     <!-- [Optional] The format of the folder, in the Java date format. Defualt is 'yyyyMMdd/HH_mm' -->
     <property name="folderPathFormat" value="yyyyMMdd/HH_mm" />
-    <!-- [Optional] When there is no previous folders. The controller will sample the events to caculate the current time slot. How many events will the controller take 1 sample across. Default is 50 -->
-    <property name="eventSampleFactor" value="50" />
-    <!-- [Required] The unique name of this controller. Used for identifying the path of this controller in the progress store. -->
-    <property name="identifier" value="processor1" />
-    <!-- [Required] Data center of this node. Used in the path in the progress store -->
-    <property name="dataCenter" value="dc1" />
-    <!-- [Optinal] How many folders will the controller look backward for the success check. The controller could check several times for each folder to make sure the success file is generated. Defualt is 6-->
-    <property name="successCheckCount" value="6" />
-    <!-- [Optinal] The name of the success file. Defualt is '_SUCCESS' -->
-    <property name="successFileName" value="_SUCCESS" />
-    <!-- [Required] The total topics the controller need to go through when it checks success of each folder. -->
-    <property name="totalTopics">
-        <list>
-            <value>topic1</value>
-            <value>topic2</value>
-        </list>
-    </property>
-    <!-- [Required] The total data centers the controller need to go through when it checks success of each folder. -->
-    <property name="totalDataCenters">
-        <list>
-            <value>dc1</value>
-            <value>dc2</value>
-        </list>
-    </property>
+    <!-- [Optional] When there is no previous folders. The controller will sample the events to caculate the current time slot. How many events will the controller take 1 sample across. Default is 5 -->
+    <property name="eventSampleFactor" value="5" />
 </bean>
 ```
 
-### Specify a progress store
-A progress store is a shared storage that different nodes can use to coordinate the completion of each folder. The progress controller from each node stores key messages in the store, to decide if a folder is completed. It can also be used to store the stats of each file.
-Jetstream provides a build-in progress store - ZkProgressStore. It uses Zookeeper as the shared storage. You can implement their own store if you want.
-This is the spring configuration to specify a progress store.
+## Specify your event writer
+You can define EventWriters for HdfsBatchProcessor. Jetstream provides several build-in EventWriters, which can be configured as following.
+
+#### TextEventWriter
+TextEventWriter save the data as text files. Here is an example of using it. 
 ```xml
-<bean id="yourProgressStore"
-    class="com.ebay.jetstream.event.processor.hdfs.progress.ZkProgressStore">
-    <!-- [Required] The host of the zookeeper. -->
-    <property name="zkHosts" value="127.0.0.1:2181" />
-    <!-- [Optinal] Connection timeout configuration of zookeeper connection. Default is 20000. -->
-    <property name="connectionTimeoutMs" value="20000" />
-    <!-- [Optinal] Connection timeout configuration of zookeeper connection. Defualt is 30000. -->
-    <property name="sessionTimeoutMs" value="30000" />
-    <!-- [Optinal] Retry times when zookeeper errors happens. Default is 3 -->
-    <property name="retryTimes" value="3" />
-    <!-- [Optinal] Sleep time between each retries when zookeeper error happens. Default is 30000. -->
-    <property name="sleepMsBetweenRetries" value="30000" />
-</bean>
-```
-
-### Specify a progress controller
-This is the spring configuration to specify a progress controller.
-```xml
-<bean id="yourProgressController"
-    class="com.ebay.jetstream.event.processor.hdfs.progress.TimeBasedProgressController">
-    <property name="config" value="yourTimeBasedProgressControllerConfig" />
-    <property name="store" value="yourProgressStore" />
-    <property name="hdfs" value="yourHdfsClient" />
-</bean>
-```
-
-Now you have completed the configuration for a progress controller. Please notice that the progress controller only controls when to move to the next folder. About when to close a file and start a new one. It's controlled by the upstream batch inbound channel. It's related to the offset commit. When the channel wants to commit the offset it calls the onStreamTermination of the HdfsBatchProcessor. Then the HdfsBatchProcessor ends a file and start a new one. 
-
-## Specify your event writer factory
-An EventWriter is used to write a JetstreamEvent into the output stream of the HDFS file. It's an extensible interface for the user to decide their own transformation and serialization logics. 
-Jestream provides build-in EventWriters for text file, sequence file and avro files. To use these build-in writers, you just need to provide EventTransformers to transform the Jestream event to the right format. The writers will do the serialization for you.
-
-#### TextEventWriterFactory
-TextEventWriterFactory save the data as text files. Here is an example of using it. 
-```xml
-<bean id="yourEventWriterFactory"
-    class="com.ebay.jetstream.event.processor.hdfs.writer.TextEventWriterFactory">
+<bean id="yourEventWriter"
+    class="com.ebay.jetstream.event.processor.hdfs.writer.TextEventWriter">
     <property name="transformer" ref="yourEventTransformer"></property>
 </bean>
 ```
 You need to specify a EventTransformer implementation which transforms a Jestream event to a String.
 
-#### SequenceEventWriterFactory
-SequenceEventWriterFactory loads the data into sequence files. Here is an example of using it.
+#### SequenceEventWriter
+SequenceEventWriter loads the data into sequence files. Here is an example of using it.
 ```xml
-<bean id="yourEventWriterFactory"
-    class="com.ebay.jetstream.event.processor.hdfs.writer.SequenceEventWriterFactory">
+<bean id="yourEventWriter"
+    class="com.ebay.jetstream.event.processor.hdfs.writer.SequenceEventWriter">
     <!-- [Required] Link to the HdfsClient. The configuration of the HdfsClient can be used to created the sequence file. -->
     <property name="hdfs" ref="yourHdfsClient"></property>
     <!-- [Optional] Full class name of your key class. Default is org.apache.hadoop.io.NullWritable -->
@@ -196,11 +132,11 @@ SequenceEventWriterFactory loads the data into sequence files. Here is an exampl
 </bean>
 ```
 
-#### GenericAvroEventWriterFactory
-GenericAvroEventWriterFactory loads the data into avro files using the generic api that avro provides.
+#### GenericAvroEventWriter
+GenericAvroEventWriter loads the data into avro files using the generic api that avro provides.
 ```xml
-<bean id="yourEventWriterFactory"
-    class="com.ebay.jetstream.event.processor.hdfs.writer.GenericAvroEventWriterFactory">
+<bean id="yourEventWriter"
+    class="com.ebay.jetstream.event.processor.hdfs.writer.GenericAvroEventWriter">
     <!-- [Required] Link to the transformer which transforms the JestreamEvent to avro GenericRecord. -->
     <property name="transformer" ref="yourEventTransformer"></property>
     <!-- [Optional] Content of the avro schema. One of 'schemaContent' or 'schemaLocation' should be specified. -->
@@ -214,11 +150,11 @@ GenericAvroEventWriterFactory loads the data into avro files using the generic a
 </bean>
 ```
 
-#### SpecificAvroEventWriterFactory
-SpecificAvroEventWriterFactory loads the data into avro files using the specific api that avro provides.
+#### SpecificAvroEventWriter
+SpecificAvroEventWriter loads the data into avro files using the specific api that avro provides.
 ```xml
-<bean id="yourEventWriterFactory"
-    class="com.ebay.jetstream.event.processor.hdfs.writer.SpecificAvroEventWriterFactory">
+<bean id="yourEventWriter"
+    class="com.ebay.jetstream.event.processor.hdfs.writer.SpecificAvroEventWriter">
     <!-- [Required] Full class name of your specific avro class. E.g. the code gen class of avsc.-->
     <property name="className" ref="your.specific.avro.class"></property>
     <!-- [Required] Link to the transformer that transforms the JestreamEvent to the class your specified-->
@@ -235,20 +171,6 @@ SpecificAvroEventWriterFactory loads the data into avro files using the specific
 ```
 If none of 'schemaContent' and 'schemaLocation' is specified. It will try to call the getClassSchema of your avro class.
 
-## Specify your FileNameResolver
-You need a FileNameResolver to generate the file names for each tmp file and each output file. Jetstream provides a default one to generate file names like:
-tmp file: prefix-topic-partition-startOffset.tmp
-output file: prefix-topic-partition-startOffset-endOffset.suffix
-```xml
-<bean id="yourFileNameResolver"
-    class="com.ebay.jetstream.event.processor.hdfs.DefaultFileNameResolver">
-    <!-- [Optional] Default is ''. -->
-    <property name="fileNamePrefix" value=""></property>
-    <!-- [Optional] Default is ''. -->
-    <property name="fileNameSuffix" value=".avro"></property>
-</bean>
-```
-
 ## Specify your HdfsBatchProcessor
 Here is the spring configuration to specify your HdfsBatchProcessor
 ```xml
@@ -256,10 +178,23 @@ Here is the spring configuration to specify your HdfsBatchProcessor
     class="com.ebay.jetstream.event.processor.hdfs.HdfsBatchProcessor">
     <property name="config" value="yourHdfsBatchProcessorConfig"></property>
     <property name="hdfs" value="yourHdfsClient"></property>
-    <property name="progressController" value="yourProgressController"></property>
-    <property name="writerFactory" value="yourEventWriterFactory"></property>
-    <!-- [Optional] Similar as writerFactory, used to generate the error file. Default is an SequenceEventWriterFactory with all default configuration -->
-    <property name="errorWriterFactory" value="yourErrorEventWriterFactory"></property>
-    <property name="fileNameResolver" value="yourFileNameResolver"></property>
+    <!-- [Optional] The EventWriter that is used when the eventType of a Jetstream event can't be found in the configuration of eventWriters. When the eventWriters property is empty. This property it's required. In this case, all the events are loaded to one folder. And there is no sub folders for each eventType.-->
+    <property name="defaultEventWriter" ref="yourEventWriter"></property>
+    <!-- [Optional] Jetstream allows you to define different EventWriters for different eventTypes. The eventWriters property is a map. The key is the eventType name, the value is the reference to your EventWriter bean. Jestream will create sub folders for each eventType which is defined here-->
+    <property name="eventWriters">
+        <map>
+            <entry key="type1" value-ref="yourEventWriter1" />
+            <entry key="type2" value-ref="yourEventWriter2" />
+        </map>
+    </property>
+    <!-- [Optional] A EventWriter which is used to generate the error file. Default is an SequenceEventWriterFactory with all default configuration. It dumps the error events in JSON format to sequence files in the error folder-->
+    <property name="errorEventWriter" value="yourErrorEventWriter"></property>
+    <!-- [Optional] BatchLiteners. You can add 0 to n listeners here. -->
+    <property name="listeners">
+        <list>
+            <ref bean="yourListener1" />
+            <ref bean="yourListener2" />
+        </list>
+    </property>
 </bean>
 ```
