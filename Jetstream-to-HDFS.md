@@ -1,18 +1,19 @@
 ![Overview](../wiki/images/jestream_hdfs_flow.png?raw=true)
 
-This project was conceived to enable users to collect, transform, and store jetstream events into HDFS. Events are collected in Kafka queues and then forwarded to HDFSBatchProcessor in order to transform and write batches of events to HDFS. The application is built using the following framework provided channel & processor implementation viz InboundKafkaChannel & HDFSBatchProcessor. 
+This project was conceived to enable users to collect, transform, and store jetstream events into HDFS. Events are collected in Kafka queues and then forwarded to HDFSBatchProcessor in order to transform and write batches of events to HDFS. The application is built using the following framework provided channel & processor implementation viz AbstractBatchInboundChannel & HDFSBatchProcessor. 
 
 # Design
 ![UML](../wiki/images/jetstream-hdfs-uml.png)
 
-HdfsBatchProcessor is a specialized [Jetstream batch processor](https://github.com/pulsarIO/jetstream/wiki/Batch-Event-Processing#abstractbatcheventprocessor). that transforms the data it receives and stores the data into HDFS. 
-It loads the data from different partitions into different files in HDFS. It provides several extension points to let the user control how to oganize the folder structure in HDFS, what's the format of the data in HDFS, how to convert from the Jetstream event to that format, etc.
+HdfsBatchProcessor is a specialized [Jetstream batch processor](https://github.com/pulsarIO/jetstream/wiki/Batch-Event-Processing#abstractbatcheventprocessor) that transforms the data it receives through the batch interface and stores the data into HDFS. 
+It loads the data from different partitions into different files in HDFS. It provides several extension points to let the user control how to oganize the folder structure in HDFS, the format of the data in HDFS, an injectable transformer to transform from Jetstream event format to other formats.
 
 The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbound channel is the source of the data that can be loaded to HDFS. A typical batch inbound channel is the InboundKafkaChannel, which consumes data from Kafka. For the details of InboundKafkaChannel, please goto [this page](../wiki/Kafka-to-Jetstream-:-How-it-works#inboundkafkachannel).
 
 # Capabilities
-* **No Data Loss**. HdfsBatchProcesser takes the at-least-once strategy to load the data. It only commits the offset of the upstream channel when it successfully end a file. If any exeption or and rebalance happens. The offset will not be committed. So that the missed events could be resent.
-* **Avoid duplication**. HdfsBatchProcessor has 2 features to avoid the duplication. One is that it writes the data to a tmp file and rename the file to the dest file only before the offset commit. Another is that it checks the offset of each event and try to avoid the duplicated offsets.
+* **No Data Loss**. HdfsBatchProcesser takes the at-least-once delivery semantics to consume data from the batch source. It only commits the offset of the upstream channel when it successfully commits data to a HDFS file. In case of exeptions, the offset will not be committed so that the unprocessed events can be replayed.
+* **Avoid duplication**. HdfsBatchProcessor avoids duplicated events by doing the following. 
+1. It writes the data to a tmp file and renames the file to the destination file only before the offset commit. Another is that it checks the offset of each event and try to avoid the duplicated offsets.
 * **batch listeners**. The HdfsBatchProcessor provides batch listeners to let the users add their own logics during the data loading to HDFS. E.g. users can add stats during the data loading and output the stats into some store. Jetstream provides several build-in listeners to record stats.
 * **Extensible event serialization**. The HdfsBatchProcessor provides and extensible way to let the user control how to transform the jetstream event to the destination data format and how to serialize the event to the HDFS files. It provides build-in event writers for text, sequence file and avro format.
 
