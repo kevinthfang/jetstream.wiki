@@ -1,6 +1,9 @@
 ![Overview](../wiki/images/jestream_hdfs_flow.png?raw=true)
 
-This project was conceived to enable users to collect, transform, and store jetstream events into HDFS. 
+This project was conceived to enable users to collect, transform, and store jetstream events into HDFS. Events are collected in Kafka queues and then forwarded to HDFSBatchProcessor in order to transform and write batches of events to HDFS. The application is built using the following framework provided channel & processor implementation viz InboundKafkaChannel & HDFSBatchProcessor. 
+
+# Design
+![UML](../wiki/images/jetstream-hdfs-uml.png)
 
 This project provides a HdfsBatchProcessor to support the capabilities of loading data to Hadoop HDFS. It loads the data from different partitions into different files in HDFS. It provides several extension points to let the user control how to oganize the folder structure in HDFS, what's the format of the data in HDFS, how to convert from the Jetstream event to that format, etc.
 
@@ -13,7 +16,7 @@ The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbou
 * **Extensible event serialization**. The HdfsBatchProcessor provides and extensible way to let the user control how to transform the jetstream event to the destination data format and how to serialize the event to the HDFS files. It provides build-in event writers for text, sequence file and avro format.
 
 # Implementation
-![UML](../wiki/images/jetstream-hdfs-uml.png)
+
 
 HdfsBatchProcessor is an implementation of [AbstractBatchEventProcessor](https://github.com/pulsarIO/jetstream/wiki/Batch-Event-Processing#abstractbatcheventprocessor), which supports the full capability of the Jetstream batch processing. For the details of the batch processing please goto [this page](https://github.com/pulsarIO/jetstream/wiki/Batch-Event-Processing). 
 
