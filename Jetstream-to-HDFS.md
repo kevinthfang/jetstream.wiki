@@ -5,7 +5,8 @@ This project was conceived to enable users to collect, transform, and store jets
 # Design
 ![UML](../wiki/images/jetstream-hdfs-uml.png)
 
-This project provides a HdfsBatchProcessor to support the capabilities of loading data to Hadoop HDFS. It loads the data from different partitions into different files in HDFS. It provides several extension points to let the user control how to oganize the folder structure in HDFS, what's the format of the data in HDFS, how to convert from the Jetstream event to that format, etc.
+HdfsBatchProcessor is a specialized [Jetstream batch processor](https://github.com/pulsarIO/jetstream/wiki/Batch-Event-Processing#abstractbatcheventprocessor). that transforms the data it receives and stores the data into HDFS. 
+It loads the data from different partitions into different files in HDFS. It provides several extension points to let the user control how to oganize the folder structure in HDFS, what's the format of the data in HDFS, how to convert from the Jetstream event to that format, etc.
 
 The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbound channel is the source of the data that can be loaded to HDFS. A typical batch inbound channel is the InboundKafkaChannel, which consumes data from Kafka. For the details of InboundKafkaChannel, please goto [this page](../wiki/Kafka-to-Jetstream-:-How-it-works#inboundkafkachannel).
 
@@ -18,7 +19,7 @@ The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbou
 # Implementation
 
 
-HdfsBatchProcessor is an implementation of [AbstractBatchEventProcessor](https://github.com/pulsarIO/jetstream/wiki/Batch-Event-Processing#abstractbatcheventprocessor), which supports the full capability of the Jetstream batch processing. For the details of the batch processing please goto [this page](https://github.com/pulsarIO/jetstream/wiki/Batch-Event-Processing). 
+HdfsBatchProcessor is an implementation of , which supports the full capability of the Jetstream batch processing. For the details of the batch processing please goto [this page](https://github.com/pulsarIO/jetstream/wiki/Batch-Event-Processing). 
 
 HdfsClient hold the file system client of the HDFS library and encapsulate the Hadoop Java HDFS API. It provides basic file system operations like open file, make directory, delete file, etc. One HdfsClient can be shared by multiple HdfsBatchProcessor. So you don't need to create several HdfsClient object if you have more than 1 HdfsBatchProcessor.
 
