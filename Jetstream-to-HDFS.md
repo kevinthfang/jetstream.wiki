@@ -71,9 +71,6 @@ FolderResolver decides the key part of the folder structure of the files that ar
 ```
 
 ## Spring Xml Specification for  FolderResolver
-Jetstream provides 2 build-in FolderResolvers. On is SystemTimeFolderResolver, which decides folders based on the system time that the events are written to HDFS. The other one is EventTimestampFolderResolver, which decides folders based on the a timestamp property in the JetstreamEvent. You can also implements your own FolderResolver and configure it in the spring context.
-
-### Spring Xml Specification for  FolderResolver
 ```xml
 <bean id="yourFolderResolver"
     class="com.ebay.jetstream.event.processor.hdfs.resolver.EventTimestampFolderResolver">
@@ -89,6 +86,7 @@ Jetstream provides 2 build-in FolderResolvers. On is SystemTimeFolderResolver, w
     <property name="eventSampleFactor" value="5" />
 </bean>
 ```
+Jetstream provides 2 build-in FolderResolvers. On is SystemTimeFolderResolver, which decides folders based on the system time that the events are written to HDFS. The other one is EventTimestampFolderResolver, which decides folders based on the a timestamp property in the JetstreamEvent. You can also implements your own FolderResolver and configure it in the spring context.
 
 ## Spring Xml Specification for event writer
 #### TextEventWriter
