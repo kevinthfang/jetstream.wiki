@@ -13,7 +13,7 @@ The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbou
 # Capabilities
 * **No Data Loss**. HdfsBatchProcesser takes the at-least-once delivery semantics to consume data from the batch source. It only commits the offset of the upstream channel when it successfully commits data to a HDFS file. In case of exeptions, the offset will not be committed so that the unprocessed events can be replayed.
 * **Avoid duplication**. HdfsBatchProcessor avoids duplicated events by doing the following. 
-1. It writes the data to a tmp file and renames the file to the destination file only before the offset commit. Another is that it checks the offset of each event and try to avoid the duplicated offsets.
+** It writes the data to a tmp file and renames the file to the destination file only before the offset commit. Another is that it checks the offset of each event and try to avoid the duplicated offsets.
 * **batch listeners**. The HdfsBatchProcessor provides batch listeners to let the users add their own logics during the data loading to HDFS. E.g. users can add stats during the data loading and output the stats into some store. Jetstream provides several build-in listeners to record stats.
 * **Extensible event serialization**. The HdfsBatchProcessor provides and extensible way to let the user control how to transform the jetstream event to the destination data format and how to serialize the event to the HDFS files. It provides build-in event writers for text, sequence file and avro format.
 
