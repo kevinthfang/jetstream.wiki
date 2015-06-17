@@ -13,12 +13,7 @@ The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbou
 # Capabilities
 * **No Data Loss**. HdfsBatchProcesser takes the at-least-once delivery semantics to consume data from the batch source. It only commits the offset of the upstream channel when it successfully commits data to a HDFS file. In case of exeptions, the offset will not be committed so that the unprocessed events can be replayed.
 * **Batch Listeners**. Custom processing logic can be injected into the batch pipeline using a framework provided BatchListener interface. E.g. users can add stats during the data loading and output the stats into some store. Jetstream provides several built-in listeners to record stats.
-* **Extensible event serialization**. The HdfsBatchProcessor provides a plugin mechanism to inject a transformer  to transform the jetstream event to the destination data format. Several default event transformers are provided It provides build-in event writers for text, sequence file and avro format.
-
-# Implementation
-
-
-HdfsBatchProcessor is an implementation of , which supports the full capability of the Jetstream batch processing. For the details of the batch processing please goto [this page](https://github.com/pulsarIO/jetstream/wiki/Batch-Event-Processing). 
+* **Extensible event serialization**. The HdfsBatchProcessor provides a plugin mechanism to inject a transformer  to transform the jetstream event to the destination data format. Several default event transformers are provided  TextEventWriter, SequenceEventWriter, AvroEventWriter. They transform the jetstream event to text, sequence file and avro format.
 
 HdfsClient hold the file system client of the HDFS library and encapsulate the Hadoop Java HDFS API. It provides basic file system operations like open file, make directory, delete file, etc. One HdfsClient can be shared by multiple HdfsBatchProcessor. So you don't need to create several HdfsClient object if you have more than 1 HdfsBatchProcessor.
 
