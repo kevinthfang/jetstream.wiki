@@ -8,7 +8,7 @@ This project was conceived to enable users to collect, transform, and store jets
 HdfsBatchProcessor is a specialized [Jetstream batch processor](https://github.com/pulsarIO/jetstream/wiki/Batch-Event-Processing#abstractbatcheventprocessor) that transforms the data it receives through the batch interface and stores the data into HDFS. 
 It loads the data from different partitions into different files in HDFS. It provides several extension points to let the user control how to oganize the folder structure in HDFS, the format of the data in HDFS, an injectable transformer to transform from Jetstream event format to other formats.
 
-The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbound channel is the source of the data that can be loaded to HDFS. A typical batch inbound channel is the InboundKafkaChannel, which consumes data from Kafka. For the details of InboundKafkaChannel, please goto [this page](../wiki/Kafka-to-Jetstream-:-How-it-works#inboundkafkachannel).
+The HdfsBatchProcessor can be linked to a batch inbound channel. The batch inbound channel is the source of the data that can be loaded to HDFS. InboundKafkaChannel is a batch inbound channel. It consumes data from Kafka. For the details of InboundKafkaChannel, please goto [this page](../wiki/Kafka-to-Jetstream-:-How-it-works#inboundkafkachannel).
 
 # Capabilities
 * **No Data Loss**. HdfsBatchProcesser takes the at-least-once delivery semantics to consume data from the batch source. It only commits the offset of the upstream channel when it successfully commits data to a HDFS file. In case of exeptions, the offset will not be committed so that the unprocessed events can be replayed.
